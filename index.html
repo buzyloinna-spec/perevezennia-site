@@ -240,6 +240,7 @@ h1 .route svg{width:1.6em;height:.9em;stroke:var(--text);stroke-width:2.6;fill:n
 .fl-tile:hover{border-color:rgba(200,242,58,.5)}
 .fl-tile:hover img{transform:scale(1.04)}
 .fl-cap{position:absolute;left:14px;bottom:14px;right:14px;width:max-content;max-width:calc(100% - 28px);padding:8px 14px;border-radius:999px;background:rgba(12,13,15,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:.9rem;font-weight:600;color:var(--text,#F1F3EC);text-align:left}
+@media (max-width:760px){.fl-cap{width:auto;max-width:none;text-align:center;font-size:.76rem;padding:8px 8px;display:flex;align-items:center;justify-content:center;min-height:2.6em;line-height:1.2}}
 .js-reveal .fl-tile.pre{opacity:0;transform:translateY(60px)}
 .fl-box{border:0;padding:0;background:transparent;max-width:min(92vw,900px);max-height:92vh;overflow:visible}
 .fl-box::backdrop{background:rgba(8,9,10,.88)}
@@ -343,6 +344,8 @@ h1 .route svg{width:1.6em;height:.9em;stroke:var(--text);stroke-width:2.6;fill:n
 .final h2{font-size:clamp(2rem,4.2vw,3.3rem);text-transform:uppercase}
 .final p{font-size:1.1rem;margin-top:14px;max-width:48ch;font-weight:500}
 .final-actions{display:grid;gap:12px;justify-items:start}
+@media (max-width:760px){.final-actions{justify-items:stretch}.final .cta-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.final .cta-row .btn{padding:0 12px}
+  .hero .cta-row{display:grid;grid-template-columns:minmax(0,1fr)}}
 .final .phone{font-family:var(--f-display);font-weight:900;font-size:clamp(2rem,4vw,3rem);text-decoration:none;font-variant-numeric:tabular-nums;user-select:all}
 .final .btn-dark{background:var(--on-lime);color:var(--lime)}
 .final .btn-dark:hover{background:#000}
@@ -359,7 +362,9 @@ h1 .route svg{width:1.6em;height:.9em;stroke:var(--text);stroke-width:2.6;fill:n
 .foot a:hover{color:var(--lime)}
 .foot .about{color:var(--muted);margin-top:16px;max-width:38ch;font-size:1rem}
 .copy{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.86rem;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
-@media (max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}.foot-grid > :first-child{grid-column:1 / -1}}
+.foot .nowrap{white-space:nowrap}
+@media (max-width:359px){.foot-grid{grid-template-columns:minmax(0,1fr)!important}}
+@media (max-width:760px){.foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:20px}.foot-grid > :first-child{grid-column:1 / -1}}
 
 /* mobile call bar */
 .callbar{display:none}
@@ -411,7 +416,7 @@ h1 .route svg{width:1.6em;height:.9em;stroke:var(--text);stroke-width:2.6;fill:n
 
 <main>
   <section class="hero" id="hero" aria-labelledby="hero-title">
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="hero-chev" clipPathUnits="objectBoundingBox"><polygon points="0,0 0.30,0 0.54,0.5 0.30,1 0,1 0.24,0.5"/><polygon points="0.38,0 0.68,0 0.92,0.5 0.68,1 0.38,1 0.62,0.5"/></clipPath></defs></svg>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="hero-chev" clipPathUnits="objectBoundingBox"><path d="M0.0187,0.0390 Q0.0000,0.0000 0.0300,0.0000 L0.2700,0.0000 Q0.3000,0.0000 0.3187,0.0390 L0.5400,0.5000 L0.3187,0.9610 Q0.3000,1.0000 0.2700,1.0000 L0.0300,1.0000 Q0.0000,1.0000 0.0187,0.9610 L0.2400,0.5000 Z"/><path d="M0.3987,0.0390 Q0.3800,0.0000 0.4100,0.0000 L0.6500,0.0000 Q0.6800,0.0000 0.6987,0.0390 L0.9200,0.5000 L0.6987,0.9610 Q0.6800,1.0000 0.6500,1.0000 L0.4100,1.0000 Q0.3800,1.0000 0.3987,0.9610 L0.6200,0.5000 Z"/></clipPath></defs></svg>
     <div class="hero-copy">
       <div class="badges">
         <span class="badge"><i><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></i><span>до <b>36</b> місць</span></span>
@@ -428,7 +433,7 @@ h1 .route svg{width:1.6em;height:.9em;stroke:var(--text);stroke-width:2.6;fill:n
     </div>
     <div class="hero-media">
       <div class="hero-photo"><div class="hp-wrap"><picture><source media="(max-width:900px)" srcset="img/hero-city-m4.webp" width="1408" height="704"><img src="img/hero-city-d2.webp" alt="Історичні будівлі на перехресті в центрі Кропивницького, звідки починаються наші поїздки" width="1152" height="864" fetchpriority="high"></picture></div></div>
-      <svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0 24,50 0,100" stroke="#C8F23A"/></svg>
+      <svg class="seam" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="39.9,3.9 62,50 39.9,96.1" stroke="#C8F23A" stroke-linecap="round"/></svg>
     </div>
   </section>
 
@@ -653,7 +658,7 @@ h1 .route svg{width:1.6em;height:.9em;stroke:var(--text);stroke-width:2.6;fill:n
         <ul>
           <li><a href="tel:+380667928839">066 792 88 39</a></li>
           <li><a href="https://t.me/Dimabuzylo" target="_blank" rel="noopener">Telegram</a></li>
-          <li>м. Кропивницький</li>
+          <li class="nowrap">м.&nbsp;Кропивницький</li>
         </ul>
       </div>
     </div>
